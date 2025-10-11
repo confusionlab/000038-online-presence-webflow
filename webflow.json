@@ -2,7 +2,7 @@
   "library": {
     "name": "ConFusion Lab React Components",
     "components": [
-      "./src/**/*.webflow.@(js|jsx|mjs|ts|tsx)"
+      "./components/**/*.webflow.@(js|jsx|mjs|ts|tsx)"
     ],
     "bundleConfig": "./webpack.webflow.js",
     "description": "ConFusion Lab React Components"
