@@ -1,0 +1,17 @@
+{
+  "library": {
+    "name": "ConFusion Lab React Components",
+    "components": [
+      "./src/**/*.webflow.@(js|jsx|mjs|ts|tsx)"
+    ],
+    "bundleConfig": "./webpack.webflow.js",
+    "description": "ConFusion Lab React Components"
+  },
+  "telemetry": {
+    "global": {
+      "allowTelemetry": true,
+      "lastPrompted": 1760226127413,
+      "version": "1.8.44"
+    }
+  }
+}
