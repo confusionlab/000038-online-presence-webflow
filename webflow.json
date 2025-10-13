@@ -5,7 +5,8 @@
       "./components/**/*.webflow.@(js|jsx|mjs|ts|tsx)"
     ],
     "bundleConfig": "./webpack.webflow.js",
-    "description": "ConFusion Lab React Components"
+    "description": "ConFusion Lab React Components",
+    "id": "confusion-lab-react-components"
   },
   "telemetry": {
     "global": {
