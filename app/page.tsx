@@ -1,207 +1,473 @@
 "use client";
 
+import { useState, useMemo } from "react";
 import { getComponentNames, componentProps } from "../lib/components";
 
 export default function HomePage() {
   const components = getComponentNames();
+  const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
+  const [propValues, setPropValues] = useState<Record<string, string>>({});
+  const [iframeHeight, setIframeHeight] = useState("400");
+
+  // Get the base URL (will be window.location.origin in browser)
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://your-domain.vercel.app";
+
+  // Generate URL with query params
+  const embedUrl = useMemo(() => {
+    if (!selectedComponent) return "";
+    const params = new URLSearchParams();
+    Object.entries(propValues).forEach(([key, value]) => {
+      if (value !== "" && value !== undefined) {
+        params.set(key, value);
+      }
+    });
+    const queryString = params.toString();
+    return `${baseUrl}/embed/${selectedComponent}${queryString ? `?${queryString}` : ""}`;
+  }, [selectedComponent, propValues, baseUrl]);
+
+  // Generate iframe code
+  const iframeCode = useMemo(() => {
+    if (!selectedComponent) return "";
+    return `<iframe
+  src="${embedUrl}"
+  width="100%"
+  height="${iframeHeight}"
+  frameborder="0"
+  style="border: none;"
+></iframe>`;
+  }, [embedUrl, iframeHeight, selectedComponent]);
+
+  const handleSelectComponent = (name: string) => {
+    setSelectedComponent(name);
+    // Initialize prop values with defaults
+    const props = componentProps[name] || [];
+    const defaults: Record<string, string> = {};
+    props.forEach((prop) => {
+      defaults[prop.name] = prop.default || "";
+    });
+    setPropValues(defaults);
+  };
+
+  const handlePropChange = (propName: string, value: string) => {
+    setPropValues((prev) => ({ ...prev, [propName]: value }));
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+  };
 
   return (
     <div
       style={{
-        maxWidth: "1000px",
-        margin: "0 auto",
-        padding: "40px 20px",
-        fontFamily: "'Space Mono', monospace",
+        minHeight: "100vh",
+        background: "#fafafa",
+        fontFamily: "'Space Mono', 'SF Mono', monospace",
         color: "#1a1a1a",
       }}
     >
-      <header style={{ marginBottom: "60px" }}>
-        <h1
-          style={{
-            fontSize: "2.5rem",
-            fontWeight: 400,
-            marginBottom: "16px",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          Confusion Lab Components
-        </h1>
-        <p style={{ fontSize: "1.1rem", color: "#666", lineHeight: 1.6 }}>
-          Embeddable Webflow DevLink components. Use these components in any
-          HTML page via iframe.
-        </p>
-      </header>
-
-      <section style={{ marginBottom: "60px" }}>
-        <h2
-          style={{
-            fontSize: "1.2rem",
-            fontWeight: 600,
-            marginBottom: "24px",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-          }}
-        >
-          Usage
-        </h2>
-        <div
-          style={{
-            background: "#f5f5f5",
-            padding: "24px",
-            borderRadius: "4px",
-            border: "1px solid #e0e0e0",
-          }}
-        >
-          <code
-            style={{
-              fontSize: "0.9rem",
-              whiteSpace: "pre-wrap",
-              wordBreak: "break-all",
-            }}
-          >
-            {`<iframe 
-  src="https://your-domain.vercel.app/embed/ComponentName?prop1=value1&prop2=value2"
-  width="100%"
-  height="400"
-  frameborder="0"
-></iframe>`}
-          </code>
-        </div>
-      </section>
-
-      <section>
-        <h2
-          style={{
-            fontSize: "1.2rem",
-            fontWeight: 600,
-            marginBottom: "24px",
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-          }}
-        >
-          Available Components
-        </h2>
-
-        <div style={{ display: "grid", gap: "16px" }}>
-          {components.map((name) => (
-            <div
-              key={name}
-              style={{
-                border: "1px solid #e0e0e0",
-                padding: "20px",
-                borderRadius: "4px",
-                background: "#fff",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-start",
-                  flexWrap: "wrap",
-                  gap: "12px",
-                }}
-              >
-                <div>
-                  <h3
-                    style={{
-                      fontSize: "1.1rem",
-                      fontWeight: 600,
-                      marginBottom: "8px",
-                    }}
-                  >
-                    {name}
-                  </h3>
-                  <code
-                    style={{
-                      fontSize: "0.85rem",
-                      color: "#666",
-                      background: "#f5f5f5",
-                      padding: "4px 8px",
-                      borderRadius: "3px",
-                    }}
-                  >
-                    /embed/{name}
-                  </code>
-                </div>
-                <a
-                  href={`/embed/${name}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    fontSize: "0.85rem",
-                    color: "#1a1a1a",
-                    textDecoration: "none",
-                    padding: "8px 16px",
-                    border: "1px solid #1a1a1a",
-                    borderRadius: "3px",
-                    transition: "all 0.2s",
-                  }}
-                >
-                  Preview →
-                </a>
-              </div>
-
-              {componentProps[name] && (
-                <div style={{ marginTop: "16px" }}>
-                  <h4
-                    style={{
-                      fontSize: "0.8rem",
-                      fontWeight: 600,
-                      color: "#888",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.05em",
-                      marginBottom: "8px",
-                    }}
-                  >
-                    Props
-                  </h4>
-                  <div
-                    style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}
-                  >
-                    {componentProps[name].map((prop) => (
-                      <span
-                        key={prop.name}
-                        style={{
-                          fontSize: "0.8rem",
-                          background: "#f0f0f0",
-                          padding: "4px 10px",
-                          borderRadius: "12px",
-                          color: "#555",
-                        }}
-                      >
-                        {prop.name}
-                        {prop.default && (
-                          <span style={{ color: "#999" }}>
-                            ={`"${prop.default}"`}
-                          </span>
-                        )}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <footer
+      {/* Header */}
+      <header
         style={{
-          marginTop: "60px",
-          paddingTop: "30px",
-          borderTop: "1px solid #e0e0e0",
-          fontSize: "0.85rem",
-          color: "#888",
+          background: "#1a1a1a",
+          color: "#fff",
+          padding: "40px 20px",
         }}
       >
-        <p>
-          When you update components in Webflow and re-sync with DevLink, just
-          redeploy to Vercel. All embeds will automatically use the updated
-          components.
-        </p>
-      </footer>
+        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+          <h1
+            style={{
+              fontSize: "2rem",
+              fontWeight: 400,
+              marginBottom: "12px",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            Confusion Lab Components
+          </h1>
+          <p style={{ fontSize: "0.95rem", color: "#888", lineHeight: 1.6 }}>
+            Build embeddable components with custom props. Select a component, configure props, preview, and copy the embed code.
+          </p>
+        </div>
+      </header>
+
+      <main style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 20px" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: selectedComponent ? "300px 1fr" : "1fr",
+            gap: "30px",
+            alignItems: "start",
+          }}
+        >
+          {/* Component List */}
+          <div
+            style={{
+              background: "#fff",
+              border: "1px solid #e0e0e0",
+              borderRadius: "8px",
+              overflow: "hidden",
+            }}
+          >
+            <div
+              style={{
+                padding: "16px 20px",
+                borderBottom: "1px solid #e0e0e0",
+                fontSize: "0.75rem",
+                fontWeight: 600,
+                textTransform: "uppercase",
+                letterSpacing: "0.08em",
+                color: "#666",
+              }}
+            >
+              Components
+            </div>
+            <div style={{ maxHeight: selectedComponent ? "400px" : "none", overflowY: "auto" }}>
+              {components.map((name) => (
+                <button
+                  key={name}
+                  onClick={() => handleSelectComponent(name)}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    padding: "14px 20px",
+                    background: selectedComponent === name ? "#f0f0f0" : "transparent",
+                    border: "none",
+                    borderBottom: "1px solid #f0f0f0",
+                    textAlign: "left",
+                    cursor: "pointer",
+                    fontSize: "0.9rem",
+                    fontFamily: "inherit",
+                    color: selectedComponent === name ? "#1a1a1a" : "#555",
+                    fontWeight: selectedComponent === name ? 600 : 400,
+                    transition: "all 0.15s",
+                  }}
+                >
+                  {name}
+                  {componentProps[name] && (
+                    <span
+                      style={{
+                        marginLeft: "8px",
+                        fontSize: "0.75rem",
+                        color: "#999",
+                      }}
+                    >
+                      {componentProps[name].length} props
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Builder Panel */}
+          {selectedComponent && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+              {/* Props Form */}
+              <div
+                style={{
+                  background: "#fff",
+                  border: "1px solid #e0e0e0",
+                  borderRadius: "8px",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    padding: "16px 20px",
+                    borderBottom: "1px solid #e0e0e0",
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.08em",
+                    color: "#666",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
+                >
+                  <span>Props for {selectedComponent}</span>
+                  <button
+                    onClick={() => setSelectedComponent(null)}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      fontSize: "1.2rem",
+                      color: "#999",
+                      padding: "0 4px",
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+                <div style={{ padding: "20px" }}>
+                  {componentProps[selectedComponent] ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                      {componentProps[selectedComponent].map((prop) => (
+                        <div key={prop.name}>
+                          <label
+                            style={{
+                              display: "block",
+                              fontSize: "0.8rem",
+                              fontWeight: 600,
+                              marginBottom: "6px",
+                              color: "#333",
+                            }}
+                          >
+                            {prop.name}
+                            <span style={{ fontWeight: 400, color: "#999", marginLeft: "8px" }}>
+                              {prop.type}
+                            </span>
+                          </label>
+                          {prop.type === "boolean" ? (
+                            <select
+                              value={propValues[prop.name] || ""}
+                              onChange={(e) => handlePropChange(prop.name, e.target.value)}
+                              style={{
+                                width: "100%",
+                                padding: "10px 12px",
+                                fontSize: "0.9rem",
+                                border: "1px solid #ddd",
+                                borderRadius: "4px",
+                                fontFamily: "inherit",
+                                background: "#fafafa",
+                              }}
+                            >
+                              <option value="">default</option>
+                              <option value="true">true</option>
+                              <option value="false">false</option>
+                            </select>
+                          ) : (
+                            <input
+                              type="text"
+                              value={propValues[prop.name] || ""}
+                              onChange={(e) => handlePropChange(prop.name, e.target.value)}
+                              placeholder={prop.default || `Enter ${prop.name}...`}
+                              style={{
+                                width: "100%",
+                                padding: "10px 12px",
+                                fontSize: "0.9rem",
+                                border: "1px solid #ddd",
+                                borderRadius: "4px",
+                                fontFamily: "inherit",
+                                background: "#fafafa",
+                                boxSizing: "border-box",
+                              }}
+                            />
+                          )}
+                        </div>
+                      ))}
+                      {/* Iframe Height */}
+                      <div style={{ borderTop: "1px solid #eee", paddingTop: "16px", marginTop: "8px" }}>
+                        <label
+                          style={{
+                            display: "block",
+                            fontSize: "0.8rem",
+                            fontWeight: 600,
+                            marginBottom: "6px",
+                            color: "#333",
+                          }}
+                        >
+                          Iframe Height
+                          <span style={{ fontWeight: 400, color: "#999", marginLeft: "8px" }}>
+                            px
+                          </span>
+                        </label>
+                        <input
+                          type="number"
+                          value={iframeHeight}
+                          onChange={(e) => setIframeHeight(e.target.value)}
+                          style={{
+                            width: "120px",
+                            padding: "10px 12px",
+                            fontSize: "0.9rem",
+                            border: "1px solid #ddd",
+                            borderRadius: "4px",
+                            fontFamily: "inherit",
+                            background: "#fafafa",
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <p style={{ color: "#888", fontSize: "0.9rem", margin: 0 }}>
+                      This component has no configurable props.
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Generated Code */}
+              <div
+                style={{
+                  background: "#fff",
+                  border: "1px solid #e0e0e0",
+                  borderRadius: "8px",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    padding: "16px 20px",
+                    borderBottom: "1px solid #e0e0e0",
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.08em",
+                    color: "#666",
+                  }}
+                >
+                  Embed Code
+                </div>
+                <div style={{ padding: "20px" }}>
+                  {/* URL */}
+                  <div style={{ marginBottom: "20px" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        marginBottom: "8px",
+                      }}
+                    >
+                      <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#555" }}>
+                        Direct URL
+                      </span>
+                      <button
+                        onClick={() => copyToClipboard(embedUrl)}
+                        style={{
+                          background: "#1a1a1a",
+                          color: "#fff",
+                          border: "none",
+                          padding: "6px 12px",
+                          fontSize: "0.75rem",
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                          fontFamily: "inherit",
+                        }}
+                      >
+                        Copy URL
+                      </button>
+                    </div>
+                    <div
+                      style={{
+                        background: "#f5f5f5",
+                        padding: "12px 14px",
+                        borderRadius: "4px",
+                        fontSize: "0.85rem",
+                        wordBreak: "break-all",
+                        color: "#333",
+                        border: "1px solid #e8e8e8",
+                      }}
+                    >
+                      {embedUrl}
+                    </div>
+                  </div>
+
+                  {/* Iframe Code */}
+                  <div>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        marginBottom: "8px",
+                      }}
+                    >
+                      <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#555" }}>
+                        Iframe Code
+                      </span>
+                      <button
+                        onClick={() => copyToClipboard(iframeCode)}
+                        style={{
+                          background: "#1a1a1a",
+                          color: "#fff",
+                          border: "none",
+                          padding: "6px 12px",
+                          fontSize: "0.75rem",
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                          fontFamily: "inherit",
+                        }}
+                      >
+                        Copy Code
+                      </button>
+                    </div>
+                    <pre
+                      style={{
+                        background: "#1a1a1a",
+                        color: "#a5d6ff",
+                        padding: "16px",
+                        borderRadius: "4px",
+                        fontSize: "0.8rem",
+                        overflow: "auto",
+                        margin: 0,
+                        whiteSpace: "pre-wrap",
+                        wordBreak: "break-all",
+                      }}
+                    >
+                      {iframeCode}
+                    </pre>
+                  </div>
+                </div>
+              </div>
+
+              {/* Live Preview */}
+              <div
+                style={{
+                  background: "#fff",
+                  border: "1px solid #e0e0e0",
+                  borderRadius: "8px",
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    padding: "16px 20px",
+                    borderBottom: "1px solid #e0e0e0",
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.08em",
+                    color: "#666",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
+                >
+                  <span>Live Preview</span>
+                  <a
+                    href={embedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontSize: "0.75rem",
+                      color: "#666",
+                      textDecoration: "none",
+                    }}
+                  >
+                    Open in new tab →
+                  </a>
+                </div>
+                <div
+                  style={{
+                    background: "repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 20px 20px",
+                    minHeight: "200px",
+                  }}
+                >
+                  <iframe
+                    key={embedUrl}
+                    src={embedUrl}
+                    width="100%"
+                    height={iframeHeight}
+                    style={{ border: "none", display: "block" }}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
     </div>
   );
 }
-
