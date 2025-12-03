@@ -23,6 +23,9 @@ import {
   Text,
 } from "../devlink";
 
+// Auto-generated props from devlink .d.ts files
+import generatedProps from "./component-props.json";
+
 // Component registry - maps component names to their implementations
 export const componentRegistry: Record<string, React.ComponentType<any>> = {
   ApothecaryTag,
@@ -49,31 +52,16 @@ export const componentRegistry: Record<string, React.ComponentType<any>> = {
   Text,
 };
 
-// Component prop definitions for documentation
-export const componentProps: Record<string, { name: string; type: string; default?: string }[]> = {
-  ApothecaryTag: [
-    { name: "text1", type: "string", default: "Type" },
-    { name: "text2", type: "string", default: "Ver. 01" },
-    { name: "text3", type: "string", default: "ConFusion Lab" },
-  ],
-  HeadingLined: [
-    { name: "text", type: "string", default: "Heading" },
-  ],
-  ProjectCard: [
-    { name: "variant", type: "string", default: "Base" },
-    { name: "image", type: "string", default: "(webflow cdn url)" },
-    { name: "type", type: "string", default: "Interactive Media" },
-    { name: "year", type: "string", default: "2025" },
-    { name: "title", type: "string", default: "Project Title Wonderfull" },
-  ],
-  TableContent: [
-    { name: "variant", type: "string", default: "Base" },
-    { name: "label", type: "string", default: "Name" },
-    { name: "content", type: "string", default: "ConFusion Lab" },
-    { name: "image", type: "string" },
-    { name: "hide", type: "boolean" },
-  ],
-};
+// Prop definition type
+export interface PropDefinition {
+  name: string;
+  type: string;
+  default?: string;
+  options?: string[]; // For select/variant types
+}
+
+// Component props - auto-generated from devlink
+export const componentProps: Record<string, PropDefinition[]> = generatedProps as Record<string, PropDefinition[]>;
 
 // Get list of all available components
 export const getComponentNames = () => Object.keys(componentRegistry);
@@ -128,4 +116,3 @@ export const parseQueryProps = (searchParams: Record<string, string | string[] |
   
   return props;
 };
-

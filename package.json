@@ -3,9 +3,10 @@
 	"version": "1.0.0",
 	"scripts": {
 		"dev": "next dev",
-		"build": "next build",
+		"build": "node scripts/extract-props.js && next build",
 		"start": "next start",
-		"build:types": "tsc"
+		"build:types": "tsc",
+		"extract-props": "node scripts/extract-props.js"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.28.4",

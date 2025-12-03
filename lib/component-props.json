@@ -1,0 +1,286 @@
+{
+  "ApothecaryTag": [
+    {
+      "name": "text1",
+      "type": "string",
+      "default": "Type"
+    },
+    {
+      "name": "text2",
+      "type": "string",
+      "default": "Ver. 01"
+    },
+    {
+      "name": "text3",
+      "type": "string",
+      "default": "ConFusion Lab"
+    }
+  ],
+  "ExperimentsListText": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Rive and Pixi ConFusion Lab Test"
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "default": "12"
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "default": ""
+    }
+  ],
+  "Grid": [
+    {
+      "name": "slot",
+      "type": "string"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "ConFusion Sans"
+    },
+    {
+      "name": "text1",
+      "type": "string",
+      "default": "Type"
+    },
+    {
+      "name": "text2",
+      "type": "string",
+      "default": "Ver. 01"
+    },
+    {
+      "name": "text3",
+      "type": "string",
+      "default": "ConFusion Lab"
+    }
+  ],
+  "HeadingLined": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Heading"
+    }
+  ],
+  "HingedHeadingSection": [
+    {
+      "name": "heading",
+      "type": "string",
+      "default": "Display & Title"
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere."
+    }
+  ],
+  "Image": [
+    {
+      "name": "image",
+      "type": "image",
+      "default": "https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e8450c9047ddd954c5ebc7_Final_Version01-mini.png"
+    }
+  ],
+  "LinedHeadingSection": [
+    {
+      "name": "headingLined1SectionLine1",
+      "type": "string",
+      "default": "APOTHECARY"
+    },
+    {
+      "name": "headingLined1SectionLine2",
+      "type": "string",
+      "default": "GRID SYSTEM"
+    },
+    {
+      "name": "content",
+      "type": "string"
+    },
+    {
+      "name": "text",
+      "type": "string"
+    }
+  ],
+  "NavbarLink": [
+    {
+      "name": "text",
+      "type": "string",
+      "default": "Manifesto"
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "default": "01"
+    },
+    {
+      "name": "link",
+      "type": "link"
+    }
+  ],
+  "ProjectCard": [
+    {
+      "name": "variant",
+      "type": "select",
+      "options": [
+        "Base",
+        "Small"
+      ],
+      "default": "Base"
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "default": "https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68ea1cde17bdbfa7e74b6845_Temp-Img-4.jpg"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "default": "Interactive Media"
+    },
+    {
+      "name": "year",
+      "type": "string",
+      "default": "2025"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Project Title Wonderfull"
+    }
+  ],
+  "SectionMainTitle": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Layout"
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "default": "(01)"
+    },
+    {
+      "name": "apothecaryTagText1",
+      "type": "string",
+      "default": "Brand Identity"
+    },
+    {
+      "name": "apothecaryTagText2",
+      "type": "string",
+      "default": "Ver. 01"
+    },
+    {
+      "name": "apothecaryTagText3",
+      "type": "string",
+      "default": "Anatomy of ConFusion Lab"
+    }
+  ],
+  "SimpleLinedHeading": [
+    {
+      "name": "widthPrefix",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "default": "ConFusion Sans"
+    },
+    {
+      "name": "number",
+      "type": "string",
+      "default": "(01)"
+    }
+  ],
+  "SimpleSquareCornerLinedHeading": [
+    {
+      "name": "number",
+      "type": "string",
+      "default": "(01)"
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "default": "Heading"
+    }
+  ],
+  "Square": [
+    {
+      "name": "variant",
+      "type": "select",
+      "options": [
+        "Fill",
+        "Outline"
+      ],
+      "default": "Fill"
+    }
+  ],
+  "SquareCornerLine": [
+    {
+      "name": "square",
+      "type": "string",
+      "default": "true"
+    },
+    {
+      "name": "squareStyle",
+      "type": "select",
+      "options": [
+        "Fill",
+        "Outline"
+      ],
+      "default": "null"
+    },
+    {
+      "name": "leftRight",
+      "type": "string",
+      "default": "left"
+    },
+    {
+      "name": "upDown",
+      "type": "string",
+      "default": "up"
+    }
+  ],
+  "TableContent": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Name"
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "default": "ConFusion Lab"
+    },
+    {
+      "name": "variant",
+      "type": "select",
+      "options": [
+        "Base",
+        "Fill",
+        "Img",
+        "sm text"
+      ],
+      "default": "Base"
+    },
+    {
+      "name": "image",
+      "type": "image",
+      "default": ""
+    },
+    {
+      "name": "hide",
+      "type": "string"
+    }
+  ],
+  "Text": [
+    {
+      "name": "textContent",
+      "type": "string"
+    }
+  ]
+}

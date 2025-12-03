@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { getComponentNames, componentProps } from "../lib/components";
+import { getComponentNames, componentProps, PropDefinition } from "../lib/components";
 
 export default function HomePage() {
   const components = getComponentNames();
@@ -54,6 +54,90 @@ export default function HomePage() {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
+  };
+
+  // Render the appropriate input for each prop type
+  const renderPropInput = (prop: PropDefinition) => {
+    const inputStyle = {
+      width: "100%",
+      padding: "10px 12px",
+      fontSize: "0.9rem",
+      border: "1px solid #ddd",
+      borderRadius: "4px",
+      fontFamily: "inherit" as const,
+      background: "#fafafa",
+      boxSizing: "border-box" as const,
+    };
+
+    // Select dropdown for variants/options
+    if (prop.type === "select" && prop.options) {
+      return (
+        <select
+          value={propValues[prop.name] || prop.default || ""}
+          onChange={(e) => handlePropChange(prop.name, e.target.value)}
+          style={inputStyle}
+        >
+          {prop.options.map((option) => (
+            <option key={option} value={option}>
+              {option}
+              {option === prop.default && " (default)"}
+            </option>
+          ))}
+        </select>
+      );
+    }
+
+    // Boolean dropdown
+    if (prop.type === "boolean") {
+      return (
+        <select
+          value={propValues[prop.name] || ""}
+          onChange={(e) => handlePropChange(prop.name, e.target.value)}
+          style={inputStyle}
+        >
+          <option value="">default</option>
+          <option value="true">true</option>
+          <option value="false">false</option>
+        </select>
+      );
+    }
+
+    // Image URL input
+    if (prop.type === "image") {
+      return (
+        <input
+          type="url"
+          value={propValues[prop.name] || ""}
+          onChange={(e) => handlePropChange(prop.name, e.target.value)}
+          placeholder={prop.default || "https://..."}
+          style={inputStyle}
+        />
+      );
+    }
+
+    // Link input
+    if (prop.type === "link") {
+      return (
+        <input
+          type="url"
+          value={propValues[prop.name] || ""}
+          onChange={(e) => handlePropChange(prop.name, e.target.value)}
+          placeholder={prop.default || "https://..."}
+          style={inputStyle}
+        />
+      );
+    }
+
+    // Default text input
+    return (
+      <input
+        type="text"
+        value={propValues[prop.name] || ""}
+        onChange={(e) => handlePropChange(prop.name, e.target.value)}
+        placeholder={prop.default || `Enter ${prop.name}...`}
+        style={inputStyle}
+      />
+    );
   };
 
   return (
@@ -219,42 +303,7 @@ export default function HomePage() {
                               {prop.type}
                             </span>
                           </label>
-                          {prop.type === "boolean" ? (
-                            <select
-                              value={propValues[prop.name] || ""}
-                              onChange={(e) => handlePropChange(prop.name, e.target.value)}
-                              style={{
-                                width: "100%",
-                                padding: "10px 12px",
-                                fontSize: "0.9rem",
-                                border: "1px solid #ddd",
-                                borderRadius: "4px",
-                                fontFamily: "inherit",
-                                background: "#fafafa",
-                              }}
-                            >
-                              <option value="">default</option>
-                              <option value="true">true</option>
-                              <option value="false">false</option>
-                            </select>
-                          ) : (
-                            <input
-                              type="text"
-                              value={propValues[prop.name] || ""}
-                              onChange={(e) => handlePropChange(prop.name, e.target.value)}
-                              placeholder={prop.default || `Enter ${prop.name}...`}
-                              style={{
-                                width: "100%",
-                                padding: "10px 12px",
-                                fontSize: "0.9rem",
-                                border: "1px solid #ddd",
-                                borderRadius: "4px",
-                                fontFamily: "inherit",
-                                background: "#fafafa",
-                                boxSizing: "border-box",
-                              }}
-                            />
-                          )}
+                          {renderPropInput(prop)}
                         </div>
                       ))}
                       {/* Iframe Height */}
