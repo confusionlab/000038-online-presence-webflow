@@ -1,7 +1,4 @@
-"use client";
-
-import "../devlink/global.css";
-import { DevLinkProvider } from "../devlink";
+import "./globals.css";
 
 export default function RootLayout({
   children,
@@ -10,10 +7,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
-        <DevLinkProvider>{children}</DevLinkProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
-

@@ -1,7 +1,7 @@
 "use client";
 
 import "../../../devlink/global.css";
-import { DevLinkProvider } from "../../../devlink";
+import { DevLinkProvider } from "../../../devlink/devlinkContext";
 import { useEffect } from "react";
 
 // Script to communicate height to parent for auto-sizing iframe
@@ -12,8 +12,8 @@ function AutoResize() {
       window.parent.postMessage({ type: "resize", height }, "*");
     };
 
-    // Send initial height
-    sendHeight();
+    // Send initial height after a small delay to let content render
+    const timer = setTimeout(sendHeight, 100);
 
     // Watch for DOM changes and resize
     const observer = new ResizeObserver(sendHeight);
@@ -24,6 +24,7 @@ function AutoResize() {
     window.addEventListener("resize", sendHeight);
 
     return () => {
+      clearTimeout(timer);
       observer.disconnect();
       window.removeEventListener("load", sendHeight);
       window.removeEventListener("resize", sendHeight);
@@ -38,26 +39,20 @@ export default function EmbedLayout({
 }: {
   children: React.ReactNode;
 }) {
+  useEffect(() => {
+    // Apply transparent background styles to html and body
+    document.documentElement.style.background = "transparent";
+    document.body.style.background = "transparent";
+    document.body.style.backgroundImage = "none";
+    document.body.style.margin = "0";
+    document.body.style.padding = "0";
+    document.body.style.overflow = "hidden";
+  }, []);
+
   return (
-    <html lang="en">
-      <head>
-        <style>{`
-          html, body {
-            background: transparent !important;
-            background-image: none !important;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-          }
-        `}</style>
-      </head>
-      <body>
-        <DevLinkProvider>
-          <AutoResize />
-          {children}
-        </DevLinkProvider>
-      </body>
-    </html>
+    <DevLinkProvider>
+      <AutoResize />
+      {children}
+    </DevLinkProvider>
   );
 }
-
