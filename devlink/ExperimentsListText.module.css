@@ -1,0 +1,35 @@
+.experiment-link-text-div {
+  display: flex;
+  width: 100%;
+  padding: var(--_spacing---sm);
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  flex: 1;
+  grid-column-gap: var(--_spacing---xs);
+  grid-row-gap: var(--_spacing---xs);
+
+  border-radius: 4px;
+}
+
+.experiment-link-text {
+  pointer-events: none;
+  font-family: 'Inter 18 Pt Mod 8';
+  font-size: var(--_font---md);
+}
+
+.experiment-link-text:hover {
+  text-decoration: underline;
+}
+
+.experiment-dotted-underline {
+  height: 8px;
+  flex: 1;
+  border-top: 2px dotted black;
+  pointer-events: none;
+}
+
+.experiment-link-image-source {
+  display: none;
+}

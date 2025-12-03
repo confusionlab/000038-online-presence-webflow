@@ -1,0 +1,28 @@
+.navbar-link-container {
+  display: flex;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  opacity: 0;
+
+  transition: opacity 200ms ease;
+}
+
+.navbar-link-text-container {
+  display: flex;
+}
+
+.navbar-link-text {
+  transition: all 200ms ease;
+  font-family: 'Space Mono';
+  color: hsla(0, 0.00%, 0.00%, 1.00);
+}
+
+.navbar-link-text.arrow {
+  width: 0px;
+  opacity: 0;
+}

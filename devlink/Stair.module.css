@@ -1,0 +1,8 @@
+.stair-headings {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  grid-column-gap: var(--_spacing---md);
+  grid-row-gap: var(--_spacing---md);
+}

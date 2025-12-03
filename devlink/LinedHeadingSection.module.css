@@ -1,0 +1,150 @@
+.row {
+  position: relative;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  flex: 0 auto;
+
+  mix-blend-mode: multiply;
+}
+
+.row.contain {
+  flex: 0 auto;
+}
+
+@media screen and (max-width: 479px) {
+  .row.mobile-reverse {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.spacer {
+  height: 72px;
+}
+
+.spacer.xl {
+  height: 125px;
+}
+
+.spacer.vertical-10-prc {
+  width: 10%;
+  height: auto;
+}
+
+@media screen and (max-width: 479px) {
+  .spacer.vertical-10-prc {
+    width: auto;
+  }
+}
+
+.spacer.vertical-10-prc.bottom-align {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+
+.spacer._2xl {
+  height: var(--_spacing---2xl);
+}
+
+.spacer.vertical {
+  width: 47px;
+  height: 100%;
+}
+
+.spacer.vertical-12px {
+  width: 12px;
+  height: 100%;
+}
+
+.fill {
+  display: flex;
+  flex: 1;
+}
+
+.line-vertical {
+  width: 3px;
+  max-width: 3px;
+  min-width: 3px;
+  margin-right: -2px;
+  margin-left: -2px;
+
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e8334341b8c4ebf8459c89_Vertical%20Line.png");
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+@media screen and (max-width: 479px) {
+  .line-vertical {
+    margin: -2px 0px;
+  }
+}
+
+.line-vertical.thin {
+  width: 3px;
+  max-width: 3px;
+  min-width: 3px;
+}
+
+@media screen and (max-width: 479px) {
+  .line-vertical.mobile-reverse {
+    width: 100%;
+    height: 4.5px;
+    max-height: 4.5px;
+    max-width: none;
+    min-height: 4.5px;
+    min-width: auto;
+
+    background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e83341b5da84f221dc89b9_Horizontal%20Line.png");
+  }
+}
+
+.col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  flex: 0 auto;
+}
+
+.col.fill {
+  flex: 1;
+}
+
+@media screen and (max-width: 479px) {
+  .col.mobile-reverse {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    grid-auto-columns: 1fr;
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+}
+
+.padding-xl {
+  padding: var(--_spacing---xl);
+}
+
+@media screen and (max-width: 479px) {
+  .padding-xl {
+    padding: var(--_spacing---lg);
+  }
+}
+
+.paragraph-4 {
+  max-width: 100%;
+  font-family: Koreanfrenchtypewriter;
+  font-size: var(--_spacing---lg);
+  line-height: 1;
+}

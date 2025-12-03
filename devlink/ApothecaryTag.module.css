@@ -1,0 +1,161 @@
+.apothecary-tag-container {
+  display: inline-block;
+}
+
+.col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  flex: 0 auto;
+}
+
+.col.fill {
+  flex: 1;
+}
+
+.fill {
+  display: flex;
+  flex: 1;
+}
+
+@media screen and (max-width: 479px) {
+  .col.mobile-reverse {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    grid-auto-columns: 1fr;
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+}
+
+.line-horizontal {
+  position: relative;
+  z-index: 1001;
+
+  width: 100%;
+  height: 3px;
+  max-height: 3px;
+  min-height: 3px;
+  margin-top: -2px;
+  margin-bottom: -2px;
+
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e83341b5da84f221dc89b9_Horizontal%20Line.png");
+  background-position: 0% 50%;
+  background-size: 100% 100%;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+.line-horizontal.thin {
+  height: 3px;
+  max-height: 3px;
+  min-height: 3px;
+}
+
+.line-horizontal.down {
+  order: -9999;
+}
+
+.line-horizontal.up {
+  order: 9999;
+}
+
+.line-horizontal.mobile-reverse {
+  min-height: auto;
+}
+
+@media screen and (max-width: 479px) {
+  .line-horizontal.mobile-reverse {
+    width: 4.5%;
+    height: 100%;
+    max-height: none;
+    max-width: 4.5px;
+    min-height: auto;
+    min-width: 4.5px;
+    margin: 0px -2px;
+    grid-auto-columns: 1fr;
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+
+    background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e8334341b8c4ebf8459c89_Vertical%20Line.png");
+  }
+}
+
+.row {
+  position: relative;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  flex: 0 auto;
+
+  mix-blend-mode: multiply;
+}
+
+.row.contain {
+  flex: 0 auto;
+}
+
+@media screen and (max-width: 479px) {
+  .row.mobile-reverse {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.apothecary-text {
+  padding: var(--_spacing---sm) var(--_spacing---md);
+  font-family: Koreanfrenchtypewriter;
+  font-size: var(--_font---md);
+  text-align: center;
+}
+
+.line-vertical {
+  width: 3px;
+  max-width: 3px;
+  min-width: 3px;
+  margin-right: -2px;
+  margin-left: -2px;
+
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e8334341b8c4ebf8459c89_Vertical%20Line.png");
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+@media screen and (max-width: 479px) {
+  .line-vertical {
+    margin: -2px 0px;
+  }
+}
+
+.line-vertical.thin {
+  width: 3px;
+  max-width: 3px;
+  min-width: 3px;
+}
+
+@media screen and (max-width: 479px) {
+  .line-vertical.mobile-reverse {
+    width: 100%;
+    height: 4.5px;
+    max-height: 4.5px;
+    max-width: none;
+    min-height: 4.5px;
+    min-width: auto;
+
+    background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e83341b5da84f221dc89b9_Horizontal%20Line.png");
+  }
+}

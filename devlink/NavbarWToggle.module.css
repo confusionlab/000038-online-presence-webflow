@@ -1,0 +1,62 @@
+.navbar {
+  position: fixed;
+  left: auto;
+  top: 0%;
+  right: 0%;
+  bottom: auto;
+  z-index: 100;
+}
+
+.code-embed-invisible {
+  display: none;
+}
+
+.navbar-toggle {
+  position: absolute;
+  left: auto;
+  top: var(--_spacing---lg);
+  right: var(--_spacing---lg);
+  bottom: auto;
+  z-index: 101;
+
+  cursor: pointer;
+
+  user-select: none;
+}
+
+.navbar-toggle.disabled {
+  pointer-events: none;
+}
+
+.image-4 {
+  width: 40px;
+  pointer-events: none;
+}
+
+.navbar-hover {
+  padding-bottom: 20px;
+  padding-left: 20px;
+}
+
+.navbar-hover.disabled {
+  pointer-events: none;
+}
+
+.navbar-bg {
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  right: 0%;
+  bottom: 0%;
+  z-index: -1;
+
+  margin-bottom: -276px;
+  margin-left: -347px;
+
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e8e8d781c2d3933a0157c6_PaperMask.png");
+  background-position: 0px 0px;
+  background-size: 100% 100%;
+
+  opacity: 0;
+  pointer-events: none;
+}

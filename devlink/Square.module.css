@@ -1,0 +1,21 @@
+.square {
+  width: 18px;
+  height: 18px;
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e89a3985ce98b5075f70d8_Square%20Black.png");
+  background-position: 0px 0px;
+  background-size: cover;
+}
+
+.square:where(.w-variant-3d7ab828-9039-15e8-9127-5f25873c5063) {
+  margin: -2px;
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e89a3980f27fb1fd0b091c_29dfa3915e4495d9837dca1077e50b1b_Square%20Outline.png");
+}
+
+.square.outline {
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e89a3985ce98b5075f70d8_Square%20Black.png");
+}
+
+.square.outline-2 {
+  margin: -2px;
+  background-image: url("https://cdn.prod.website-files.com/68b8fb0fbec1a20988590f5e/68e89a3980f27fb1fd0b091c_29dfa3915e4495d9837dca1077e50b1b_Square%20Outline.png");
+}
