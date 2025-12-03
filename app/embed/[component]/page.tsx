@@ -35,15 +35,6 @@ export default function EmbedPage({ params, searchParams }: EmbedPageProps) {
 
   const props = parseQueryProps(resolvedSearchParams);
 
-  return (
-    <div
-      style={{
-        minHeight: "100%",
-        width: "100%",
-      }}
-    >
-      <Component {...props} />
-    </div>
-  );
+  return <Component {...props} />;
 }
 

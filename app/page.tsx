@@ -1,13 +1,29 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { getComponentNames, componentProps, PropDefinition } from "../lib/components";
 
 export default function HomePage() {
   const components = getComponentNames();
   const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
   const [propValues, setPropValues] = useState<Record<string, string>>({});
-  const [iframeHeight, setIframeHeight] = useState("400");
+  const [iframeHeight, setIframeHeight] = useState(200);
+  const [autoHeight, setAutoHeight] = useState(true);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // Listen for height messages from iframe
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === "resize" && typeof event.data.height === "number") {
+        if (autoHeight) {
+          setIframeHeight(event.data.height);
+        }
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [autoHeight]);
 
   // Get the base URL (will be window.location.origin in browser)
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://your-domain.vercel.app";
@@ -28,14 +44,34 @@ export default function HomePage() {
   // Generate iframe code
   const iframeCode = useMemo(() => {
     if (!selectedComponent) return "";
+    
+    if (autoHeight) {
+      return `<iframe
+  id="embed-${selectedComponent}"
+  src="${embedUrl}"
+  width="100%"
+  frameborder="0"
+  scrolling="no"
+  style="border: none; overflow: hidden;"
+></iframe>
+<script>
+  window.addEventListener('message', function(e) {
+    if (e.data.type === 'resize') {
+      document.getElementById('embed-${selectedComponent}').style.height = e.data.height + 'px';
+    }
+  });
+</script>`;
+    }
+    
     return `<iframe
   src="${embedUrl}"
   width="100%"
   height="${iframeHeight}"
   frameborder="0"
+  scrolling="no"
   style="border: none;"
 ></iframe>`;
-  }, [embedUrl, iframeHeight, selectedComponent]);
+  }, [embedUrl, iframeHeight, selectedComponent, autoHeight]);
 
   const handleSelectComponent = (name: string) => {
     setSelectedComponent(name);
@@ -310,32 +346,43 @@ export default function HomePage() {
                       <div style={{ borderTop: "1px solid #eee", paddingTop: "16px", marginTop: "8px" }}>
                         <label
                           style={{
-                            display: "block",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "8px",
                             fontSize: "0.8rem",
                             fontWeight: 600,
-                            marginBottom: "6px",
+                            marginBottom: "10px",
                             color: "#333",
+                            cursor: "pointer",
                           }}
                         >
-                          Iframe Height
-                          <span style={{ fontWeight: 400, color: "#999", marginLeft: "8px" }}>
-                            px
-                          </span>
+                          <input
+                            type="checkbox"
+                            checked={autoHeight}
+                            onChange={(e) => setAutoHeight(e.target.checked)}
+                            style={{ width: "16px", height: "16px" }}
+                          />
+                          Auto-fit height
                         </label>
-                        <input
-                          type="number"
-                          value={iframeHeight}
-                          onChange={(e) => setIframeHeight(e.target.value)}
-                          style={{
-                            width: "120px",
-                            padding: "10px 12px",
-                            fontSize: "0.9rem",
-                            border: "1px solid #ddd",
-                            borderRadius: "4px",
-                            fontFamily: "inherit",
-                            background: "#fafafa",
-                          }}
-                        />
+                        {!autoHeight && (
+                          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                            <input
+                              type="number"
+                              value={iframeHeight}
+                              onChange={(e) => setIframeHeight(Number(e.target.value))}
+                              style={{
+                                width: "100px",
+                                padding: "10px 12px",
+                                fontSize: "0.9rem",
+                                border: "1px solid #ddd",
+                                borderRadius: "4px",
+                                fontFamily: "inherit",
+                                background: "#fafafa",
+                              }}
+                            />
+                            <span style={{ fontSize: "0.85rem", color: "#666" }}>px</span>
+                          </div>
+                        )}
                       </div>
                     </div>
                   ) : (
@@ -501,15 +548,17 @@ export default function HomePage() {
                 <div
                   style={{
                     background: "repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 20px 20px",
-                    minHeight: "200px",
+                    minHeight: "100px",
                   }}
                 >
                   <iframe
+                    ref={iframeRef}
                     key={embedUrl}
                     src={embedUrl}
                     width="100%"
                     height={iframeHeight}
                     style={{ border: "none", display: "block" }}
+                    scrolling="no"
                   />
                 </div>
               </div>
