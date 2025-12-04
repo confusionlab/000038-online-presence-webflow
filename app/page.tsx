@@ -52,7 +52,7 @@ export default function HomePage() {
   width="100%"
   frameborder="0"
   scrolling="no"
-  style="border: none; overflow: hidden;"
+  style="width:100%; display:block; border:none; overflow:visible;"
 ></iframe>
 <script>
   window.addEventListener('message', function(e) {
@@ -69,7 +69,7 @@ export default function HomePage() {
   height="${iframeHeight}"
   frameborder="0"
   scrolling="no"
-  style="border: none;"
+  style="width:100%; display:block; border:none; overflow:visible;"
 ></iframe>`;
   }, [embedUrl, iframeHeight, selectedComponent, autoHeight]);
 
@@ -557,7 +557,7 @@ export default function HomePage() {
                     src={embedUrl}
                     width="100%"
                     height={iframeHeight}
-                    style={{ border: "none", display: "block" }}
+                    style={{ width: "100%", display: "block", border: "none", overflow: "visible" }}
                     scrolling="no"
                   />
                 </div>
