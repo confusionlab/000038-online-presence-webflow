@@ -16,7 +16,7 @@ This project hosts Webflow DevLink components on Vercel so they can be embedded 
    pnpm install
    ```
 
-2. When you change DevLink components (run `devlink sync` after editing in Webflow), regenerate the prop metadata:
+2. When you change DevLink components (run `pnpm webflow devlink sync` after editing in Webflow), regenerate the prop metadata:
    ```bash
    pnpm extract-props
    ```
