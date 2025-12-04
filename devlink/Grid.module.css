@@ -118,6 +118,11 @@
   flex: 1;
 }
 
+.center.full-screen {
+  width: 100vw;
+  height: 100vh;
+}
+
 .grid-corner-text {
   margin: var(--_spacing---sm) var(--_spacing---md);
   font-family: 'Inter 18 Pt Mod 8';

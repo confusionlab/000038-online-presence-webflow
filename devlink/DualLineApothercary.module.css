@@ -1,0 +1,7 @@
+.dual-line-apothecary {
+  flex-direction: column;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  flex: 1;
+}

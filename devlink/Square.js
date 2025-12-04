@@ -11,9 +11,10 @@ export function Square({ as: _Component = _Builtin.Block, variant = "Fill" }) {
   };
 
   const _activeStyleVariant = _styleVariantMap[variant];
+
   return (
     <_Component
-      className={_utils.cx(_styles, "square", _activeStyleVariant)}
+      className={_utils.cx(_styles, "rectangle", _activeStyleVariant)}
       tag="div"
     />
   );

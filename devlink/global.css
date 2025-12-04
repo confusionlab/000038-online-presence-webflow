@@ -2179,6 +2179,7 @@ textarea.w-select {
   --_size---md: 64px;
   --_font---md: 1rem;
   --_size---lg: 96px;
+  --_font---content: 1.5rem;
   --_size---xl: 128px;
   --_font---lg: 2rem;
   --_spacing---2xs: 2px;
@@ -2242,6 +2243,15 @@ h1 {
   font-size: 38px;
   line-height: 1.4;
   font-weight: 700;
+}
+
+p {
+  max-width: 60rem;
+  margin-right: auto;
+  margin-bottom: 10px;
+  margin-left: auto;
+  padding-right: var(--_spacing---3xl);
+  padding-left: var(--_spacing---3xl);
 }
 
 a {

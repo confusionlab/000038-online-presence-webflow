@@ -11,6 +11,7 @@ export * from "./utils";
 export * from "./devlink";
 export * from "./ApothecaryTag";
 export * from "./DevLinkProvider";
+export * from "./DualLineApothercary";
 export * from "./ExperimentTable";
 export * from "./ExperimentsListText";
 export * from "./FooterExpanded";
