@@ -16,6 +16,18 @@
       "default": "ConFusion Lab"
     }
   ],
+  "DualLineApothercary": [
+    {
+      "name": "headingLined1Text1",
+      "type": "string",
+      "default": "APOTHECARY"
+    },
+    {
+      "name": "headingLined1Text2",
+      "type": "string",
+      "default": "GRID SYSTEM"
+    }
+  ],
   "ExperimentsListText": [
     {
       "name": "text",

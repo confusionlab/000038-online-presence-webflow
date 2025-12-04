@@ -3,13 +3,30 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { getComponentNames, componentProps, PropDefinition } from "../lib/components";
 
+// Main components (commonly used heading/section components)
+const MAIN_COMPONENTS = [
+  "Grid",
+  "HeadingLined",
+  "HingedHeadingSection",
+  "LinedHeadingSection",
+  "SimpleLinedHeading",
+  "SimpleSquareCornerLinedHeading",
+  "DualLineApothercary"
+];
+
 export default function HomePage() {
   const components = getComponentNames();
   const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
   const [propValues, setPropValues] = useState<Record<string, string>>({});
   const [iframeHeight, setIframeHeight] = useState(200);
   const [autoHeight, setAutoHeight] = useState(true);
+  const [activeTab, setActiveTab] = useState<"main" | "other">("main");
   const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // Categorize components
+  const mainComponents = components.filter((name) => MAIN_COMPONENTS.includes(name));
+  const otherComponents = components.filter((name) => !MAIN_COMPONENTS.includes(name));
+  const displayedComponents = activeTab === "main" ? mainComponents : otherComponents;
 
   // Listen for height messages from iframe
   useEffect(() => {
@@ -228,54 +245,122 @@ export default function HomePage() {
               overflow: "hidden",
             }}
           >
+            {/* Tabs */}
             <div
               style={{
-                padding: "16px 20px",
+                display: "flex",
                 borderBottom: "1px solid #e0e0e0",
-                fontSize: "0.75rem",
-                fontWeight: 600,
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                color: "#666",
               }}
             >
-              Components
+              <button
+                onClick={() => setActiveTab("main")}
+                style={{
+                  flex: 1,
+                  padding: "12px 16px",
+                  background: activeTab === "main" ? "#fff" : "#fafafa",
+                  border: "none",
+                  borderBottom: activeTab === "main" ? "2px solid #1a1a1a" : "2px solid transparent",
+                  cursor: "pointer",
+                  fontSize: "0.85rem",
+                  fontWeight: activeTab === "main" ? 600 : 400,
+                  color: activeTab === "main" ? "#1a1a1a" : "#666",
+                  fontFamily: "inherit",
+                  transition: "all 0.15s",
+                }}
+              >
+                Main ({mainComponents.length})
+              </button>
+              <button
+                onClick={() => setActiveTab("other")}
+                style={{
+                  flex: 1,
+                  padding: "12px 16px",
+                  background: activeTab === "other" ? "#fff" : "#fafafa",
+                  border: "none",
+                  borderBottom: activeTab === "other" ? "2px solid #1a1a1a" : "2px solid transparent",
+                  cursor: "pointer",
+                  fontSize: "0.85rem",
+                  fontWeight: activeTab === "other" ? 600 : 400,
+                  color: activeTab === "other" ? "#1a1a1a" : "#666",
+                  fontFamily: "inherit",
+                  transition: "all 0.15s",
+                }}
+              >
+                Other ({otherComponents.length})
+              </button>
             </div>
+
+            {/* Component List with Previews */}
             <div style={{ maxHeight: selectedComponent ? "400px" : "none", overflowY: "auto" }}>
-              {components.map((name) => (
-                <button
-                  key={name}
-                  onClick={() => handleSelectComponent(name)}
-                  style={{
-                    display: "block",
-                    width: "100%",
-                    padding: "14px 20px",
-                    background: selectedComponent === name ? "#f0f0f0" : "transparent",
-                    border: "none",
-                    borderBottom: "1px solid #f0f0f0",
-                    textAlign: "left",
-                    cursor: "pointer",
-                    fontSize: "0.9rem",
-                    fontFamily: "inherit",
-                    color: selectedComponent === name ? "#1a1a1a" : "#555",
-                    fontWeight: selectedComponent === name ? 600 : 400,
-                    transition: "all 0.15s",
-                  }}
-                >
-                  {name}
-                  {componentProps[name] && (
-                    <span
+              {displayedComponents.map((name) => {
+                const previewUrl = `${baseUrl}/embed/${name}`;
+                return (
+                  <div
+                    key={name}
+                    style={{
+                      borderBottom: "1px solid #f0f0f0",
+                    }}
+                  >
+                    <button
+                      onClick={() => handleSelectComponent(name)}
                       style={{
-                        marginLeft: "8px",
-                        fontSize: "0.75rem",
-                        color: "#999",
+                        display: "block",
+                        width: "100%",
+                        padding: "12px 20px",
+                        background: selectedComponent === name ? "#f0f0f0" : "transparent",
+                        border: "none",
+                        textAlign: "left",
+                        cursor: "pointer",
+                        fontSize: "0.9rem",
+                        fontFamily: "inherit",
+                        color: selectedComponent === name ? "#1a1a1a" : "#555",
+                        fontWeight: selectedComponent === name ? 600 : 400,
+                        transition: "all 0.15s",
                       }}
                     >
-                      {componentProps[name].length} props
-                    </span>
-                  )}
-                </button>
-              ))}
+                      <div style={{ marginBottom: "8px" }}>
+                        {name}
+                        {componentProps[name] && (
+                          <span
+                            style={{
+                              marginLeft: "8px",
+                              fontSize: "0.75rem",
+                              color: "#999",
+                            }}
+                          >
+                            {componentProps[name].length} props
+                          </span>
+                        )}
+                      </div>
+                      {/* Preview */}
+                      <div
+                        style={{
+                          width: "100%",
+                          height: "120px",
+                          background: "repeating-conic-gradient(#f0f0f0 0% 25%, #fff 0% 50%) 50% / 10px 10px",
+                          borderRadius: "4px",
+                          overflow: "hidden",
+                          border: "1px solid #e8e8e8",
+                        }}
+                      >
+                        <iframe
+                          src={previewUrl}
+                          width="100%"
+                          height="120"
+                          style={{
+                            width: "100%",
+                            display: "block",
+                            border: "none",
+                            overflow: "visible",
+                            pointerEvents: "none",
+                          }}
+                          scrolling="no"
+                        />
+                      </div>
+                    </button>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

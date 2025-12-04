@@ -95,7 +95,7 @@
 .grid-corner-container {
   position: absolute;
   left: auto;
-  top: 2px;
+  top: 0px;
   right: 2px;
   bottom: auto;
   z-index: 1;
@@ -213,4 +213,9 @@
   background-repeat: repeat;
 
   mix-blend-mode: darken;
+}
+
+.slot {
+  min-height: 67px;
+  min-width: 340px;
 }
