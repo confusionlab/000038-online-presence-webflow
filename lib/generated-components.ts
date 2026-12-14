@@ -1,5 +1,9 @@
+// AUTO-GENERATED FILE - DO NOT EDIT
+// Run "pnpm extract-props" to regenerate
+
 import {
   ApothecaryTag,
+  DualLineApothercary,
   ExperimentTable,
   ExperimentsListText,
   FooterExpanded,
@@ -23,12 +27,12 @@ import {
   Text,
 } from "../devlink";
 
-// Auto-generated props from devlink .d.ts files
 import generatedProps from "./component-props.json";
 
-// Component registry - maps component names to their implementations
+// Component registry - auto-generated from devlink folder
 export const componentRegistry: Record<string, React.ComponentType<any>> = {
   ApothecaryTag,
+  DualLineApothercary,
   ExperimentTable,
   ExperimentsListText,
   FooterExpanded,

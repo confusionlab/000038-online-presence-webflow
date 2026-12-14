@@ -1,6 +1,8 @@
 /**
  * This script extracts component props from devlink .d.ts and .js files
- * and generates a JSON file that can be imported at runtime.
+ * and generates both:
+ * 1. A JSON file with prop definitions
+ * 2. A TypeScript file with the component registry
  * 
  * Run with: node scripts/extract-props.js
  */
@@ -9,10 +11,21 @@ const fs = require('fs');
 const path = require('path');
 
 const devlinkDir = path.join(__dirname, '..', 'devlink');
-const outputFile = path.join(__dirname, '..', 'lib', 'component-props.json');
+const libDir = path.join(__dirname, '..', 'lib');
+const propsOutputFile = path.join(libDir, 'component-props.json');
+const registryOutputFile = path.join(libDir, 'generated-components.ts');
 
-// Components to skip (internal/utility)
-const skipComponents = ['DevLinkProvider', '_Builtin', 'devlink', 'devlinkContext', 'interactions', 'utils', 'types', 'index'];
+// Components/files to skip (internal/utility)
+const SKIP_FILES = [
+  'DevLinkProvider',
+  '_Builtin',
+  'devlink',
+  'devlinkContext',
+  'interactions',
+  'utils',
+  'types',
+  'index'
+];
 
 // Map TypeScript types to simpler types for the UI
 function mapType(tsType) {
@@ -94,19 +107,44 @@ function extractDefaultsFromJs(jsContent) {
   return defaults;
 }
 
+// Get all component names from devlink folder
+function getComponentNames() {
+  const files = fs.readdirSync(devlinkDir);
+  const componentNames = [];
+  
+  for (const file of files) {
+    // Only look at .js files (not .d.ts or .module.css)
+    if (!file.endsWith('.js')) continue;
+    
+    const name = file.replace('.js', '');
+    
+    // Skip internal files
+    if (SKIP_FILES.includes(name)) continue;
+    
+    // Check if it exports a function with the same name (is a component)
+    const jsPath = path.join(devlinkDir, file);
+    const jsContent = fs.readFileSync(jsPath, 'utf-8');
+    
+    // Check for "export function ComponentName" pattern
+    if (jsContent.includes(`export function ${name}`)) {
+      componentNames.push(name);
+    }
+  }
+  
+  return componentNames.sort();
+}
+
 // Main extraction
-function extractAllProps() {
+function extractAllProps(componentNames) {
   const componentProps = {};
   
-  const files = fs.readdirSync(devlinkDir);
-  const dtsFiles = files.filter(f => f.endsWith('.d.ts') && !skipComponents.some(s => f.startsWith(s)));
-  
-  for (const dtsFile of dtsFiles) {
-    const componentName = dtsFile.replace('.d.ts', '');
-    const dtsPath = path.join(devlinkDir, dtsFile);
+  for (const componentName of componentNames) {
+    const dtsPath = path.join(devlinkDir, `${componentName}.d.ts`);
     const jsPath = path.join(devlinkDir, `${componentName}.js`);
     
     try {
+      if (!fs.existsSync(dtsPath)) continue;
+      
       const dtsContent = fs.readFileSync(dtsPath, 'utf-8');
       const props = extractPropsFromDts(dtsContent);
       
@@ -134,21 +172,115 @@ function extractAllProps() {
   return componentProps;
 }
 
-// Run extraction and save
-const props = extractAllProps();
+// Generate the component registry TypeScript file
+function generateComponentRegistry(componentNames) {
+  const imports = componentNames.map(name => `  ${name},`).join('\n');
+  const registry = componentNames.map(name => `  ${name},`).join('\n');
+  
+  return `// AUTO-GENERATED FILE - DO NOT EDIT
+// Run "pnpm extract-props" to regenerate
+
+import {
+${imports}
+} from "../devlink";
+
+import generatedProps from "./component-props.json";
+
+// Component registry - auto-generated from devlink folder
+export const componentRegistry: Record<string, React.ComponentType<any>> = {
+${registry}
+};
+
+// Prop definition type
+export interface PropDefinition {
+  name: string;
+  type: string;
+  default?: string;
+  options?: string[]; // For select/variant types
+}
+
+// Component props - auto-generated from devlink
+export const componentProps: Record<string, PropDefinition[]> = generatedProps as Record<string, PropDefinition[]>;
+
+// Get list of all available components
+export const getComponentNames = () => Object.keys(componentRegistry);
+
+// Get component by name (case-insensitive)
+export const getComponent = (name: string) => {
+  const normalizedName = Object.keys(componentRegistry).find(
+    (key) => key.toLowerCase() === name.toLowerCase()
+  );
+  return normalizedName ? componentRegistry[normalizedName] : null;
+};
+
+// Parse query params into props, handling type conversions
+export const parseQueryProps = (searchParams: Record<string, string | string[] | undefined>) => {
+  const props: Record<string, any> = {};
+  
+  for (const [key, value] of Object.entries(searchParams)) {
+    if (value === undefined) continue;
+    
+    const strValue = Array.isArray(value) ? value[0] : value;
+    
+    // Try to parse as JSON for complex types
+    if (strValue.startsWith("{") || strValue.startsWith("[")) {
+      try {
+        props[key] = JSON.parse(strValue);
+        continue;
+      } catch {
+        // Not valid JSON, use as string
+      }
+    }
+    
+    // Parse booleans
+    if (strValue === "true") {
+      props[key] = true;
+      continue;
+    }
+    if (strValue === "false") {
+      props[key] = false;
+      continue;
+    }
+    
+    // Parse numbers
+    const num = Number(strValue);
+    if (!isNaN(num) && strValue !== "") {
+      props[key] = num;
+      continue;
+    }
+    
+    // Default to string
+    props[key] = strValue;
+  }
+  
+  return props;
+};
+`;
+}
 
 // Ensure lib directory exists
-const libDir = path.dirname(outputFile);
 if (!fs.existsSync(libDir)) {
   fs.mkdirSync(libDir, { recursive: true });
 }
 
-fs.writeFileSync(outputFile, JSON.stringify(props, null, 2));
+// Get all components
+const componentNames = getComponentNames();
+console.log(`Found ${componentNames.length} components in devlink/`);
 
-console.log(`✓ Extracted props for ${Object.keys(props).length} components`);
-console.log(`✓ Saved to ${outputFile}`);
-console.log('\nComponents with props:');
-Object.entries(props).forEach(([name, propsList]) => {
-  console.log(`  ${name}: ${propsList.map(p => p.name).join(', ')}`);
+// Extract props
+const props = extractAllProps(componentNames);
+
+// Save props JSON
+fs.writeFileSync(propsOutputFile, JSON.stringify(props, null, 2));
+console.log(`✓ Saved props to ${propsOutputFile}`);
+
+// Generate and save component registry
+const registryContent = generateComponentRegistry(componentNames);
+fs.writeFileSync(registryOutputFile, registryContent);
+console.log(`✓ Generated component registry at ${registryOutputFile}`);
+
+console.log(`\nComponents (${componentNames.length}):`);
+componentNames.forEach(name => {
+  const propCount = props[name]?.length || 0;
+  console.log(`  ${name}${propCount > 0 ? ` (${propCount} props)` : ''}`);
 });
-

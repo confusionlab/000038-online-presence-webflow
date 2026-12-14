@@ -1,7 +1,7 @@
 "use client";
 
 import { use } from "react";
-import { getComponent, parseQueryProps } from "../../../lib/components";
+import { getComponent, parseQueryProps } from "../../../lib/generated-components";
 
 interface EmbedPageProps {
   params: Promise<{ component: string }>;

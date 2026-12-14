@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
-import { getComponentNames, componentProps, PropDefinition } from "../lib/components";
+import { getComponentNames, componentProps, PropDefinition } from "../lib/generated-components";
 
 // Main components (commonly used heading/section components)
 const MAIN_COMPONENTS = [
